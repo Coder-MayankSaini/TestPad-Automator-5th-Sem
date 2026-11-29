@@ -1,0 +1,6 @@
+.env
+node_modules/
+artifacts/
+.browser-profile/
+.playwright-cli/
+testpad-progress.json
