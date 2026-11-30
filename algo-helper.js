@@ -294,7 +294,8 @@ async function selectLanguageForSolution(page, preferredLanguage) {
       };
     }
 
-    if (sel.value !== chosen.value) {
+    const changed = sel.value !== chosen.value;
+    if (changed) {
       sel.value = chosen.value;
       if (typeof $ !== 'undefined') {
         $('#progLang').val(chosen.value).trigger('change');
@@ -308,6 +309,7 @@ async function selectLanguageForSolution(page, preferredLanguage) {
 
     return {
       ok: true,
+      changed,
       language: chosen.text,
       value: chosen.value,
       available: opts,
@@ -315,21 +317,32 @@ async function selectLanguageForSolution(page, preferredLanguage) {
   }, preferredLanguage || null);
 
   if (res.ok) {
-    await sleep(250);
+    await sleep(res.changed ? 700 : 150);
   }
   return res;
 }
 
 async function setEditorCode(page, code) {
-  return await page.evaluate((newCode) => {
+  return await page.evaluate((rawCode) => {
     if (typeof editor !== 'object' || !editor?.getDoc) {
       throw new Error('CodeMirror editor instance not found');
     }
-    editor.getDoc().setValue(newCode);
+    const norm = (s) =>
+      String(s || '')
+        .replace(/^\uFEFF/, '')
+        .replace(/\r\n/g, '\n')
+        .replace(/\r/g, '\n');
+    const normalized = norm(rawCode);
+    editor.getDoc().setValue(normalized);
+    if (typeof editor.save === 'function') {
+      editor.save();
+    }
+    const actual = norm(editor.getValue());
     return {
       ok: true,
-      enteredLength: editor.getValue().length,
-      matches: editor.getValue() === newCode,
+      enteredLength: actual.length,
+      expectedLength: normalized.length,
+      matches: actual === normalized,
     };
   }, code);
 }
@@ -338,12 +351,24 @@ async function submitAndInspectCoding(page) {
   await page.waitForFunction(
     () => typeof socket !== 'undefined' && socket && socket.connected,
     null,
-    { timeout: 15000 }
+    { timeout: 20000 }
   );
 
   const btn = page.locator('#executeProgram');
   await btn.waitFor({ state: 'visible', timeout: 10000 });
   await btn.click();
+
+  // Wait briefly for Testpad to transition #executeProgram into running/disabled state
+  await page
+    .waitForFunction(() => {
+      const b = document.querySelector('#executeProgram');
+      const modal = document.querySelector('#alertMsgModal.show, .modal.show');
+      if (modal && /session expired|login|captcha|verification/i.test(modal.innerText || '')) {
+        return true;
+      }
+      return b && (b.disabled || (b.value && !/^(run|submit)$/i.test(b.value.trim())));
+    }, null, { timeout: 3000 })
+    .catch(() => null);
 
   await page.waitForFunction(() => {
     const b = document.querySelector('#executeProgram');
