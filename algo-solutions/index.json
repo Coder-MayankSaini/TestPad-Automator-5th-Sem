@@ -1,0 +1,1310 @@
+{
+  "course": "24CSE0317- Algorithm Design & Implementation-2024-CSE-5 SEM",
+  "totalSolutions": 162,
+  "counts": {
+    "assignment-1": 54,
+    "assignment-2": 6,
+    "assignment-3": 55,
+    "assignment-4": 7,
+    "assignment-5": 40
+  },
+  "generatedAt": "2026-11-30T12:52:37.364Z",
+  "solutions": [
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 1,
+      "questionId": "69553d9313ba909ee64632f0",
+      "language": "Java",
+      "title": null,
+      "file": "assignment-1/q001_69553d9313ba909ee64632f0.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 2,
+      "questionId": "ef90be61cffef6da8eb0684e",
+      "language": "Java",
+      "title": null,
+      "file": "assignment-1/q002_ef90be61cffef6da8eb0684e.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 3,
+      "questionId": "d33f2079f8e663507f24495b",
+      "language": "Java",
+      "title": "Check if Two Strings are Anagrams",
+      "file": "assignment-1/q003_d33f2079f8e663507f24495b.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 4,
+      "questionId": "736d590715421791efe6f084",
+      "language": "Java",
+      "title": "Check Palindrome",
+      "file": "assignment-1/q004_736d590715421791efe6f084.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 5,
+      "questionId": "448c9e5abff53db1762ab8fa",
+      "language": "Java",
+      "title": "Count Words in a Sentence",
+      "file": "assignment-1/q005_448c9e5abff53db1762ab8fa.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 6,
+      "questionId": "6a44a376b6671a1ad35be2ed",
+      "language": "Java",
+      "title": "Create a Singly Linked List",
+      "file": "assignment-1/q006_6a44a376b6671a1ad35be2ed.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 7,
+      "questionId": "694c1a5ee7299f749e2312fc",
+      "language": "Java",
+      "title": "Cut the Chocolate Smartly for Maximum Pieces",
+      "file": "assignment-1/q007_694c1a5ee7299f749e2312fc.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 8,
+      "questionId": "6a4ab914b6671a1ad35be51c",
+      "language": "Java",
+      "title": "Detect Cycle in a Singly Linked List Clone",
+      "file": "assignment-1/q008_6a4ab914b6671a1ad35be51c.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 9,
+      "questionId": "53915cf550d9ccc263b1d670",
+      "language": "Java",
+      "title": "Excel Sheet Column Title",
+      "file": "assignment-1/q009_53915cf550d9ccc263b1d670.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 10,
+      "questionId": "a6855b16d500d387bf3a06fc",
+      "language": "Java",
+      "title": "Extract Digits from a String",
+      "file": "assignment-1/q010_a6855b16d500d387bf3a06fc.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 11,
+      "questionId": "67f5d5ad12aaf5013d536da2",
+      "language": "Java",
+      "title": "Find the First Non-Repeated Character",
+      "file": "assignment-1/q011_67f5d5ad12aaf5013d536da2.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 12,
+      "questionId": "3168eb836ceed3748fbb5f91",
+      "language": "Java",
+      "title": "Find the Missing Number (0 to n)",
+      "file": "assignment-1/q012_3168eb836ceed3748fbb5f91.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 13,
+      "questionId": "d0776893379b758e68e95752",
+      "language": "Java",
+      "title": "Intersection of Two Linked Lists",
+      "file": "assignment-1/q013_d0776893379b758e68e95752.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 14,
+      "questionId": "28e2a0ada298d7424ffc3687",
+      "language": "Java",
+      "title": "Left Rotate an Array by One",
+      "file": "assignment-1/q014_28e2a0ada298d7424ffc3687.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 15,
+      "questionId": "ac2ff39f65c4ca870488e2b4",
+      "language": "Java",
+      "title": "Linked List Cycle",
+      "file": "assignment-1/q015_ac2ff39f65c4ca870488e2b4.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 16,
+      "questionId": "8440d251dbcc78f9f027a342",
+      "language": "Java",
+      "title": "Longest Common Prefix",
+      "file": "assignment-1/q016_8440d251dbcc78f9f027a342.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 17,
+      "questionId": "9102394deaa3b929eba2ddd7",
+      "language": "Java",
+      "title": "Merge Two Sorted Lists",
+      "file": "assignment-1/q017_9102394deaa3b929eba2ddd7.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 18,
+      "questionId": "e5d6fa828d178c6d48d45ab3",
+      "language": "Java",
+      "title": "Move All Zeros to End",
+      "file": "assignment-1/q018_e5d6fa828d178c6d48d45ab3.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 19,
+      "questionId": "106a37f58bbbbe6ac9884d28",
+      "language": "Java",
+      "title": "Multiply Strings",
+      "file": "assignment-1/q019_106a37f58bbbbe6ac9884d28.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 20,
+      "questionId": "6a421d0205eb9d1ae59dd524",
+      "language": "Java",
+      "title": "Number of Good Pairs",
+      "file": "assignment-1/q020_6a421d0205eb9d1ae59dd524.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 21,
+      "questionId": "08295b5cfb87a231fce089ba",
+      "language": "Java",
+      "title": "Remove All Spaces",
+      "file": "assignment-1/q021_08295b5cfb87a231fce089ba.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 22,
+      "questionId": "868bfd284a042b553094e655",
+      "language": "Java",
+      "title": "Remove Duplicates from Sorted Array",
+      "file": "assignment-1/q022_868bfd284a042b553094e655.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 23,
+      "questionId": "11b57198ee698b0642ee33c0",
+      "language": "Java",
+      "title": "Remove Duplicates from Sorted List II",
+      "file": "assignment-1/q023_11b57198ee698b0642ee33c0.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 24,
+      "questionId": "2e69a9f4bd9d116c93845436",
+      "language": "Java",
+      "title": "Repeated Substring Pattern",
+      "file": "assignment-1/q024_2e69a9f4bd9d116c93845436.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 25,
+      "questionId": "76f8226c77d1f202e9b4cd54",
+      "language": "Java",
+      "title": "Reverse an Array (In-Place)",
+      "file": "assignment-1/q025_76f8226c77d1f202e9b4cd54.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 26,
+      "questionId": "7eeb3145e4aaf541015eff9d",
+      "language": "Java",
+      "title": "Reverse Linked List",
+      "file": "assignment-1/q026_7eeb3145e4aaf541015eff9d.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 27,
+      "questionId": "9d738e3eac858ba232feb8a6",
+      "language": "Java",
+      "title": "Reverse Linked List II",
+      "file": "assignment-1/q027_9d738e3eac858ba232feb8a6.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 28,
+      "questionId": "7eb9d72eeae6a149faa8b862",
+      "language": "Java",
+      "title": "Reverse Vowels of a String",
+      "file": "assignment-1/q028_7eb9d72eeae6a149faa8b862.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 29,
+      "questionId": "9ebc40941446032259dcf995",
+      "language": "Java",
+      "title": "Right Rotate by One",
+      "file": "assignment-1/q029_9ebc40941446032259dcf995.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 30,
+      "questionId": "1fe39f8e9e68fe984fdc0eb9",
+      "language": "Java",
+      "title": "Segregate Even and Odd Numbers",
+      "file": "assignment-1/q030_1fe39f8e9e68fe984fdc0eb9.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 31,
+      "questionId": "6a421a6405eb9d1ae59dd517",
+      "language": "Java",
+      "title": "Shuffle the Array",
+      "file": "assignment-1/q031_6a421a6405eb9d1ae59dd517.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 32,
+      "questionId": "686cb8dcf623adeff7af0cb5",
+      "language": "Java",
+      "title": "Split and Balance the Array",
+      "file": "assignment-1/q032_686cb8dcf623adeff7af0cb5.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 33,
+      "questionId": "6773d4fd3cf31bbc36c1ab0c",
+      "language": "Java",
+      "title": "String Compression",
+      "file": "assignment-1/q033_6773d4fd3cf31bbc36c1ab0c.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 34,
+      "questionId": "697cac3925eb7af6efc87527",
+      "language": "Java",
+      "title": "The Domino Effect",
+      "file": "assignment-1/q034_697cac3925eb7af6efc87527.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 35,
+      "questionId": "1dcece6f16d0607f526d07ac",
+      "language": "Java",
+      "title": "The Treasure Map Coordinate Extractor",
+      "file": "assignment-1/q035_1dcece6f16d0607f526d07ac.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 36,
+      "questionId": "54fee5c6a4cedd827a2a6eef",
+      "language": "Java",
+      "title": "Toggle Case",
+      "file": "assignment-1/q036_54fee5c6a4cedd827a2a6eef.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 37,
+      "questionId": "c2abb390a18b5cf8a517570f",
+      "language": "Java",
+      "title": "Valid Anagram",
+      "file": "assignment-1/q037_c2abb390a18b5cf8a517570f.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 38,
+      "questionId": "dcf4eb0689e72dfebb51255e",
+      "language": "Java",
+      "title": "Column of Coldest Temperatures",
+      "file": "assignment-1/q038_dcf4eb0689e72dfebb51255e.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 39,
+      "questionId": "4b43b68d661ba606bda4b5e7",
+      "language": "Java",
+      "title": "Lucky Gold Cells in Grid",
+      "file": "assignment-1/q039_4b43b68d661ba606bda4b5e7.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 40,
+      "questionId": "6092e88e01bbe44a704158e2",
+      "language": "Java",
+      "title": "Rotate the Monitor Display 90 Clockwise",
+      "file": "assignment-1/q040_6092e88e01bbe44a704158e2.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 41,
+      "questionId": "a35699d8bdfb00b0ee1fbc6e",
+      "language": "Java",
+      "title": "Row with Maximum Gold",
+      "file": "assignment-1/q041_a35699d8bdfb00b0ee1fbc6e.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 42,
+      "questionId": "22d86bc01aaebd270aa29809",
+      "language": "Java",
+      "title": "The Garbage Patch - Remove the Debris Row",
+      "file": "assignment-1/q042_22d86bc01aaebd270aa29809.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 43,
+      "questionId": "3cd8d37785a85ab92605e20a",
+      "language": "Java",
+      "title": "The Sudoku Row and Column Validator",
+      "file": "assignment-1/q043_3cd8d37785a85ab92605e20a.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 44,
+      "questionId": "49fe1c7aa176cbb7e1647a9f",
+      "language": "Java",
+      "title": "Transpose the Communication Grid",
+      "file": "assignment-1/q044_49fe1c7aa176cbb7e1647a9f.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 45,
+      "questionId": "4f609714885a414d71293012",
+      "language": "Java",
+      "title": "Anti Diagonal Missile Guidance",
+      "file": "assignment-1/q045_4f609714885a414d71293012.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 46,
+      "questionId": "66a61ce8c072e962d8846d2b",
+      "language": "Java",
+      "title": "Diagonal Dominance Check",
+      "file": "assignment-1/q046_66a61ce8c072e962d8846d2b.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 47,
+      "questionId": "ad71a212e4b52ffaedf7dcee",
+      "language": "Java",
+      "title": "The Shield Generator Diagonal Power",
+      "file": "assignment-1/q047_ad71a212e4b52ffaedf7dcee.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 48,
+      "questionId": "6926b46bf84dcb6bc2ab72fc",
+      "language": "Java",
+      "title": "Unique Path III",
+      "file": "assignment-1/q048_6926b46bf84dcb6bc2ab72fc.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 49,
+      "questionId": "ded721f0ef8bf90ee3a53f68",
+      "language": "Java",
+      "title": "The Seating Arrangement - Count the Neighbors",
+      "file": "assignment-1/q049_ded721f0ef8bf90ee3a53f68.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 50,
+      "questionId": "694ba7205b0d5c2c8bada3f1",
+      "language": "Java",
+      "title": "Non-decreasing Subsequences",
+      "file": "assignment-1/q050_694ba7205b0d5c2c8bada3f1.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 51,
+      "questionId": "1b014c661e6bc5968e75248e",
+      "language": "Java",
+      "title": "LRU Cache",
+      "file": "assignment-1/q051_1b014c661e6bc5968e75248e.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 52,
+      "questionId": "d733e438b6080c1bbd7b4a30",
+      "language": "Java",
+      "title": "Find the Difference",
+      "file": "assignment-1/q052_d733e438b6080c1bbd7b4a30.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 53,
+      "questionId": "d9efa3a2cbcc5c57cd17d15e",
+      "language": "Java",
+      "title": "Valid Anagram",
+      "file": "assignment-1/q053_d9efa3a2cbcc5c57cd17d15e.java"
+    },
+    {
+      "assignmentNumber": 1,
+      "questionNumber": 54,
+      "questionId": "1ba2cdd5bfe35a7a622bc8e6",
+      "language": "Java",
+      "title": "Ransom Note",
+      "file": "assignment-1/q054_1ba2cdd5bfe35a7a622bc8e6.java"
+    },
+    {
+      "assignmentNumber": 2,
+      "questionNumber": 1,
+      "questionId": "afd8cfcb409812c06cc9df76",
+      "language": "Java",
+      "title": "Intersection of Two Arrays",
+      "file": "assignment-2/q001_afd8cfcb409812c06cc9df76.java"
+    },
+    {
+      "assignmentNumber": 2,
+      "questionNumber": 2,
+      "questionId": "ce2e42bd39a4375007c7924f",
+      "language": "Java",
+      "title": "Binary Tree Inorder Traversal",
+      "file": "assignment-2/q002_ce2e42bd39a4375007c7924f.java"
+    },
+    {
+      "assignmentNumber": 2,
+      "questionNumber": 3,
+      "questionId": "3eda59a479450ba9cb9a0d25",
+      "language": "Java",
+      "title": "Binary Tree Preorder Traversal",
+      "file": "assignment-2/q003_3eda59a479450ba9cb9a0d25.java"
+    },
+    {
+      "assignmentNumber": 2,
+      "questionNumber": 4,
+      "questionId": "e370e7feeec9f0f52e9edf28",
+      "language": "Java",
+      "title": "Spacecraft Navigation Prefix Calculator",
+      "file": "assignment-2/q004_e370e7feeec9f0f52e9edf28.java"
+    },
+    {
+      "assignmentNumber": 2,
+      "questionNumber": 5,
+      "questionId": "6c0a778d85e08f14fddbd082",
+      "language": "Java",
+      "title": "Underground Robot Command Prefix Evaluator",
+      "file": "assignment-2/q005_6c0a778d85e08f14fddbd082.java"
+    },
+    {
+      "assignmentNumber": 2,
+      "questionNumber": 6,
+      "questionId": "555d2bd49f895bcb3c73d063",
+      "language": "Java",
+      "title": "Alien Encoded Message Decoder",
+      "file": "assignment-2/q006_555d2bd49f895bcb3c73d063.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 1,
+      "questionId": "9c4a7d9a219f811b85445e7a",
+      "language": "Java",
+      "title": "Warehouse Package Stack Arranger",
+      "file": "assignment-3/q001_9c4a7d9a219f811b85445e7a.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 2,
+      "questionId": "16efd1e3101a8e6a904a3baa",
+      "language": "Java",
+      "title": "DJ Set List Builder",
+      "file": "assignment-3/q002_16efd1e3101a8e6a904a3baa.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 3,
+      "questionId": "e8fef37b8851119e07ad90b8",
+      "language": "Java",
+      "title": "Print Queue with Dual Stacks",
+      "file": "assignment-3/q003_e8fef37b8851119e07ad90b8.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 4,
+      "questionId": "19dd178381c9f41fdfa4c3f2",
+      "language": "Java",
+      "title": "Library Return Pile Inserter",
+      "file": "assignment-3/q004_19dd178381c9f41fdfa4c3f2.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 5,
+      "questionId": "1cbe72d5177f33efc847e104",
+      "language": "Java",
+      "title": "Concert Ticket Queue Manager",
+      "file": "assignment-3/q005_1cbe72d5177f33efc847e104.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 6,
+      "questionId": "eb1de78f6eaf358c97ec450c",
+      "language": "Java",
+      "title": "Conveyor Belt Product Reverser",
+      "file": "assignment-3/q006_eb1de78f6eaf358c97ec450c.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 7,
+      "questionId": "d9745cebaaab651cd230d589",
+      "language": "Java",
+      "title": "Movie Ticket Line Reverser",
+      "file": "assignment-3/q007_d9745cebaaab651cd230d589.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 8,
+      "questionId": "3297dc18cdefceead751bcdb",
+      "language": "Java",
+      "title": "Election Ballot First Unique Vote",
+      "file": "assignment-3/q008_3297dc18cdefceead751bcdb.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 9,
+      "questionId": "3b9c9a24b0d83ee24b4f4869",
+      "language": "Java",
+      "title": "Server Request Log Analyzer",
+      "file": "assignment-3/q009_3b9c9a24b0d83ee24b4f4869.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 10,
+      "questionId": "14d0e98a90ea4feafc53987b",
+      "language": "Java",
+      "title": "Lottery Number Counter",
+      "file": "assignment-3/q010_14d0e98a90ea4feafc53987b.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 11,
+      "questionId": "658ca76345b95814fd7f1ad4",
+      "language": "Java",
+      "title": "Disease Outbreak Unique Strains",
+      "file": "assignment-3/q011_658ca76345b95814fd7f1ad4.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 12,
+      "questionId": "ce781302914e531c9ba2b19e",
+      "language": "Java",
+      "title": "Mutual Friends Finder",
+      "file": "assignment-3/q012_ce781302914e531c9ba2b19e.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 13,
+      "questionId": "9e4e75d56f1c509db61f9e8b",
+      "language": "Java",
+      "title": "Shared Book Inventory",
+      "file": "assignment-3/q013_9e4e75d56f1c509db61f9e8b.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 14,
+      "questionId": "311f166552a332583f180f48",
+      "language": "Java",
+      "title": "Cargo Weight Combination",
+      "file": "assignment-3/q014_311f166552a332583f180f48.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 15,
+      "questionId": "31bef03a521ac3e59500b7c7",
+      "language": "Java",
+      "title": "Factory Asset Counter",
+      "file": "assignment-3/q015_31bef03a521ac3e59500b7c7.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 16,
+      "questionId": "dc9a90cd85a6375c18c01bb7",
+      "language": "Java",
+      "title": "Unique Product Categories",
+      "file": "assignment-3/q016_dc9a90cd85a6375c18c01bb7.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 17,
+      "questionId": "cb0ddb15345dedcac4fc43f2",
+      "language": "Java",
+      "title": "Family Tree Members",
+      "file": "assignment-3/q017_cb0ddb15345dedcac4fc43f2.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 18,
+      "questionId": "3985a28d62f4fc9ea87f5740",
+      "language": "Java",
+      "title": "Company Department Budget Sum",
+      "file": "assignment-3/q018_3985a28d62f4fc9ea87f5740.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 19,
+      "questionId": "73b4dbf852585d256d2f6c70",
+      "language": "Java",
+      "title": "Warehouse Aisle Count",
+      "file": "assignment-3/q019_73b4dbf852585d256d2f6c70.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 20,
+      "questionId": "06c41ccb1ceee7a6ae580103",
+      "language": "Java",
+      "title": "Movie Duration Matcher",
+      "file": "assignment-3/q020_06c41ccb1ceee7a6ae580103.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 21,
+      "questionId": "6f69d8c491716a7e67f9a140",
+      "language": "Java",
+      "title": "Budget Pair Finder",
+      "file": "assignment-3/q021_6f69d8c491716a7e67f9a140.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 22,
+      "questionId": "31415c1bcf9b8b9a24b49572",
+      "language": "Java",
+      "title": "Gold Mine Total Yield",
+      "file": "assignment-3/q022_31415c1bcf9b8b9a24b49572.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 23,
+      "questionId": "9ec93fc7a517c2ebd00e3a83",
+      "language": "Java",
+      "title": "The Unique Visitor Log",
+      "file": "assignment-3/q023_9ec93fc7a517c2ebd00e3a83.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 24,
+      "questionId": "28294471c8ffe6ee2bac6130",
+      "language": "Java",
+      "title": "Space Mission Postfix Calculator",
+      "file": "assignment-3/q024_28294471c8ffe6ee2bac6130.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 25,
+      "questionId": "03b357255cf9b6b153661f2e",
+      "language": "Java",
+      "title": "Library Book Return Queue",
+      "file": "assignment-3/q025_03b357255cf9b6b153661f2e.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 26,
+      "questionId": "faef6e4f3c2af2c1a61a94f9",
+      "language": "Java",
+      "title": "Emergency Room Patient Queue",
+      "file": "assignment-3/q026_faef6e4f3c2af2c1a61a94f9.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 27,
+      "questionId": "0b1ae6e4d13e7040cabea13e",
+      "language": "Java",
+      "title": "Student Marks Total",
+      "file": "assignment-3/q027_0b1ae6e4d13e7040cabea13e.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 28,
+      "questionId": "d8f92da6d24fa6170776db6d",
+      "language": "Java",
+      "title": "Dance Troupe Formation Reverser",
+      "file": "assignment-3/q028_d8f92da6d24fa6170776db6d.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 29,
+      "questionId": "1f52d0493bcd0bd91be29114",
+      "language": "Java",
+      "title": "Organisation Chart Depth",
+      "file": "assignment-3/q029_1f52d0493bcd0bd91be29114.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 30,
+      "questionId": "6c0c547907fd08b72b3608fa",
+      "language": "Java",
+      "title": "Dietary Meal Plan",
+      "file": "assignment-3/q030_6c0c547907fd08b72b3608fa.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 31,
+      "questionId": "83b5f1b1126b2a02ef9570eb",
+      "language": "Java",
+      "title": "Folder Nesting Level",
+      "file": "assignment-3/q031_83b5f1b1126b2a02ef9570eb.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 32,
+      "questionId": "8969c39aae15d05b1e247461",
+      "language": "Java",
+      "title": "Supply Chain Length",
+      "file": "assignment-3/q032_8969c39aae15d05b1e247461.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 33,
+      "questionId": "817327528e4f74b40dfb1775",
+      "language": "Java",
+      "title": "Mirror Image Queue",
+      "file": "assignment-3/q033_817327528e4f74b40dfb1775.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 34,
+      "questionId": "e5e1befcd90730b82be804ac",
+      "language": "Java",
+      "title": "Treasure Hunt Path Check",
+      "file": "assignment-3/q034_e5e1befcd90730b82be804ac.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 35,
+      "questionId": "09f3173c83ec28c13ca612e5",
+      "language": "Java",
+      "title": "Common Courses Between Two Students",
+      "file": "assignment-3/q035_09f3173c83ec28c13ca612e5.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 36,
+      "questionId": "5bfff01f8f64ecf66ee30d6a",
+      "language": "Java",
+      "title": "Water Pipeline Pressure Check",
+      "file": "assignment-3/q036_5bfff01f8f64ecf66ee30d6a.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 37,
+      "questionId": "0198eed73e058d3ae8588773",
+      "language": "Java",
+      "title": "Top K Frequent Elements",
+      "file": "assignment-3/q037_0198eed73e058d3ae8588773.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 38,
+      "questionId": "5a7104ddeab1ace3d977b033",
+      "language": "Java",
+      "title": "Implement Max Heap",
+      "file": "assignment-3/q038_5a7104ddeab1ace3d977b033.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 39,
+      "questionId": "f6e5dd205815c6ec46864e7d",
+      "language": "Java",
+      "title": "Implement Min Heap",
+      "file": "assignment-3/q039_f6e5dd205815c6ec46864e7d.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 40,
+      "questionId": "acad3486f2b7af537f93a29b",
+      "language": "Java",
+      "title": "Heapify an Array",
+      "file": "assignment-3/q040_acad3486f2b7af537f93a29b.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 41,
+      "questionId": "9b3e35352244c4c27736560a",
+      "language": "Java",
+      "title": "Heap Sort",
+      "file": "assignment-3/q041_9b3e35352244c4c27736560a.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 42,
+      "questionId": "58317e1c79299d479240477c",
+      "language": "Java",
+      "title": "K Largest Elements",
+      "file": "assignment-3/q042_58317e1c79299d479240477c.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 43,
+      "questionId": "768797e7526a9db931aa0f82",
+      "language": "Java",
+      "title": "K Smallest Elements",
+      "file": "assignment-3/q043_768797e7526a9db931aa0f82.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 44,
+      "questionId": "ad30138ec017749967ee1aa8",
+      "language": "Java",
+      "title": "Connect N Ropes with Minimum Cost",
+      "file": "assignment-3/q044_ad30138ec017749967ee1aa8.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 45,
+      "questionId": "ac92baaade44471c160afe6c",
+      "language": "Java",
+      "title": "Library Catalog BST Validator",
+      "file": "assignment-3/q045_ac92baaade44471c160afe6c.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 46,
+      "questionId": "6a8305ef761a84fda4d2a757",
+      "language": "Java",
+      "title": "K-th Smallest Element in BST Clone",
+      "file": "assignment-3/q046_6a8305ef761a84fda4d2a757.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 47,
+      "questionId": "6a830603761a84fda4d2a760",
+      "language": "Java",
+      "title": "Insert into BST Clone",
+      "file": "assignment-3/q047_6a830603761a84fda4d2a760.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 48,
+      "questionId": "6a830610761a84fda4d2a769",
+      "language": "Java",
+      "title": "Search in BST Clone",
+      "file": "assignment-3/q048_6a830610761a84fda4d2a769.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 49,
+      "questionId": "6a830620761a84fda4d2a772",
+      "language": "Java",
+      "title": "Find Minimum and Maximum in BST Clone",
+      "file": "assignment-3/q049_6a830620761a84fda4d2a772.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 50,
+      "questionId": "6a83062d761a84fda4d2a77b",
+      "language": "Java",
+      "title": "Delete a Node from BST Clone",
+      "file": "assignment-3/q050_6a83062d761a84fda4d2a77b.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 51,
+      "questionId": "6a830638761a84fda4d2a784",
+      "language": "Java",
+      "title": "Lowest Common Ancestor in BST Clone",
+      "file": "assignment-3/q051_6a830638761a84fda4d2a784.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 52,
+      "questionId": "6a83064e761a84fda4d2a78d",
+      "language": "Java",
+      "title": "Convert Sorted Array to BST Clone",
+      "file": "assignment-3/q052_6a83064e761a84fda4d2a78d.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 53,
+      "questionId": "912ab4284ad5d80b7fa4a441",
+      "language": "Java",
+      "title": "BFS Traversal BETA",
+      "file": "assignment-3/q053_912ab4284ad5d80b7fa4a441.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 54,
+      "questionId": "49e22e5ad0134cef25dc3086",
+      "language": "Java",
+      "title": "Build Adjacency List BETA",
+      "file": "assignment-3/q054_49e22e5ad0134cef25dc3086.java"
+    },
+    {
+      "assignmentNumber": 3,
+      "questionNumber": 55,
+      "questionId": "6b2f2196a11ae5a1e3f98cb9",
+      "language": "Java",
+      "title": "Detect Cycle in Directed Graph BETA",
+      "file": "assignment-3/q055_6b2f2196a11ae5a1e3f98cb9.java"
+    },
+    {
+      "assignmentNumber": 4,
+      "questionNumber": 1,
+      "questionId": "1df33954e3bc126e2b128af7",
+      "language": "Java",
+      "title": "Detect Cycle in Undirected Graph BETA",
+      "file": "assignment-4/q001_1df33954e3bc126e2b128af7.java"
+    },
+    {
+      "assignmentNumber": 4,
+      "questionNumber": 2,
+      "questionId": "4aa291e8aa91e46483cfacba",
+      "language": "Java",
+      "title": "DFS Traversal BETA",
+      "file": "assignment-4/q002_4aa291e8aa91e46483cfacba.java"
+    },
+    {
+      "assignmentNumber": 4,
+      "questionNumber": 3,
+      "questionId": "5ce28ecefb1b46945f528d49",
+      "language": "Java",
+      "title": "Negative Cycle Detection BETA",
+      "file": "assignment-4/q003_5ce28ecefb1b46945f528d49.java"
+    },
+    {
+      "assignmentNumber": 4,
+      "questionNumber": 4,
+      "questionId": "e7a6a734ddf8afa544f3840e",
+      "language": "Java",
+      "title": "Number of Islands BETA",
+      "file": "assignment-4/q004_e7a6a734ddf8afa544f3840e.java"
+    },
+    {
+      "assignmentNumber": 4,
+      "questionNumber": 5,
+      "questionId": "a878c33b5c13eeb993b83309",
+      "language": "Java",
+      "title": "Print Shortest Path using BFS BETA",
+      "file": "assignment-4/q005_a878c33b5c13eeb993b83309.java"
+    },
+    {
+      "assignmentNumber": 4,
+      "questionNumber": 6,
+      "questionId": "3036b138de9101138f726031",
+      "language": "Java",
+      "title": "Shortest Path in Unweighted Graph BETA",
+      "file": "assignment-4/q006_3036b138de9101138f726031.java"
+    },
+    {
+      "assignmentNumber": 4,
+      "questionNumber": 7,
+      "questionId": "72b2f476979960e0020d31aa",
+      "language": "Java",
+      "title": "Social Network Graph Builder BETA",
+      "file": "assignment-4/q007_72b2f476979960e0020d31aa.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 1,
+      "questionId": "f1c12d553daf6c110ec14039",
+      "language": "Java",
+      "title": "Balanced Split Point",
+      "file": "assignment-5/q001_f1c12d553daf6c110ec14039.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 2,
+      "questionId": "36f7ad8aa9227e1402ac0956",
+      "language": "Java",
+      "title": "Build the LPS Array",
+      "file": "assignment-5/q002_36f7ad8aa9227e1402ac0956.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 3,
+      "questionId": "a0884a99bb70c02753196c51",
+      "language": "Java",
+      "title": "Build the Z-Array",
+      "file": "assignment-5/q003_a0884a99bb70c02753196c51.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 4,
+      "questionId": "3e402a8675908dc2f716e198",
+      "language": "Java",
+      "title": "Container With Most Water",
+      "file": "assignment-5/q004_3e402a8675908dc2f716e198.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 5,
+      "questionId": "2d79dd9b0fe452ff080c887b",
+      "language": "Java",
+      "title": "Count Elements Smaller Than X",
+      "file": "assignment-5/q005_2d79dd9b0fe452ff080c887b.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 6,
+      "questionId": "2c1d975f9e1bdbfc13f2ac53",
+      "language": "Java",
+      "title": "Count Inversions",
+      "file": "assignment-5/q006_2c1d975f9e1bdbfc13f2ac53.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 7,
+      "questionId": "69bca995b2fc216d586d2fd5",
+      "language": "Java",
+      "title": "Count Pattern Occurrences with KMP",
+      "file": "assignment-5/q007_69bca995b2fc216d586d2fd5.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 8,
+      "questionId": "94829304dd8d201d57d58f39",
+      "language": "Java",
+      "title": "Count Subarrays with Sum K",
+      "file": "assignment-5/q008_94829304dd8d201d57d58f39.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 9,
+      "questionId": "40e6064b46f2def7aa94c5a4",
+      "language": "Java",
+      "title": "Distribute Cookies to Children",
+      "file": "assignment-5/q009_40e6064b46f2def7aa94c5a4.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 10,
+      "questionId": "126467559d56baa70f7c16a4",
+      "language": "Java",
+      "title": "Even Sales Days in a Range",
+      "file": "assignment-5/q010_126467559d56baa70f7c16a4.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 11,
+      "questionId": "06e7a912e304e23fa043846a",
+      "language": "Java",
+      "title": "First Occurrence in a Descending List",
+      "file": "assignment-5/q011_06e7a912e304e23fa043846a.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 12,
+      "questionId": "8367784eaf25966994cc8b06",
+      "language": "Java",
+      "title": "Floor and Ceil of a Value",
+      "file": "assignment-5/q012_8367784eaf25966994cc8b06.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 13,
+      "questionId": "886e2984218da31cc7aa8713",
+      "language": "Java",
+      "title": "Fractional Knapsack",
+      "file": "assignment-5/q013_886e2984218da31cc7aa8713.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 14,
+      "questionId": "e901ebed2f1426ee0b350247",
+      "language": "Java",
+      "title": "Integer Square Root",
+      "file": "assignment-5/q014_e901ebed2f1426ee0b350247.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 15,
+      "questionId": "29764c3339da3f1a0f04933d",
+      "language": "Java",
+      "title": "Job Sequencing with Holidays",
+      "file": "assignment-5/q015_29764c3339da3f1a0f04933d.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 16,
+      "questionId": "599c2e9fb189e277a9b912c9",
+      "language": "Java",
+      "title": "Job Sequencing with Selected Jobs",
+      "file": "assignment-5/q016_599c2e9fb189e277a9b912c9.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 17,
+      "questionId": "3854a7ef7f5bebbaf172cb5a",
+      "language": "Java",
+      "title": "Kth Smallest Using Quickselect",
+      "file": "assignment-5/q017_3854a7ef7f5bebbaf172cb5a.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 18,
+      "questionId": "06bf4321fe0dfdae60dbcabe",
+      "language": "Java",
+      "title": "Last Occurrence in an Ascending List",
+      "file": "assignment-5/q018_06bf4321fe0dfdae60dbcabe.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 19,
+      "questionId": "4ed70899a1195de48fe0bab5",
+      "language": "Java",
+      "title": "Maximum Guests at a Party",
+      "file": "assignment-5/q019_4ed70899a1195de48fe0bab5.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 20,
+      "questionId": "f2a2a2592a2c5c68d592c9e5",
+      "language": "Java",
+      "title": "Maximum Items Within a Budget",
+      "file": "assignment-5/q020_f2a2a2592a2c5c68d592c9e5.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 21,
+      "questionId": "be22e7f46f33bdb13800f767",
+      "language": "Java",
+      "title": "Merge Overlapping Intervals",
+      "file": "assignment-5/q021_be22e7f46f33bdb13800f767.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 22,
+      "questionId": "e49cd4a53e615a4e90da8c93",
+      "language": "Java",
+      "title": "Merge Sort in Descending Order",
+      "file": "assignment-5/q022_e49cd4a53e615a4e90da8c93.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 23,
+      "questionId": "2351c4d83ed37c0e59f6ffbd",
+      "language": "Java",
+      "title": "Minimise Maximum Lateness",
+      "file": "assignment-5/q023_2351c4d83ed37c0e59f6ffbd.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 24,
+      "questionId": "c04c42306d14a89829a83d59",
+      "language": "Java",
+      "title": "Minimum Arrows to Burst Balloons",
+      "file": "assignment-5/q024_c04c42306d14a89829a83d59.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 25,
+      "questionId": "83885df63dcc80f8b6eb8e17",
+      "language": "Java",
+      "title": "Minimum in a Rotated Sorted Array",
+      "file": "assignment-5/q025_83885df63dcc80f8b6eb8e17.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 26,
+      "questionId": "e47692ca3fd6bfd03cf27f59",
+      "language": "Java",
+      "title": "Minimum Intervals to Remove",
+      "file": "assignment-5/q026_e47692ca3fd6bfd03cf27f59.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 27,
+      "questionId": "55aa649af478079e8c0a218c",
+      "language": "Java",
+      "title": "Minimum Notes for an Amount",
+      "file": "assignment-5/q027_55aa649af478079e8c0a218c.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 28,
+      "questionId": "06991b7f98840617552fbedc",
+      "language": "Java",
+      "title": "Minimum Total Waiting Time",
+      "file": "assignment-5/q028_06991b7f98840617552fbedc.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 29,
+      "questionId": "457a191bcf819b6aa5aac85c",
+      "language": "Java",
+      "title": "Naive Pattern Search",
+      "file": "assignment-5/q029_457a191bcf819b6aa5aac85c.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 30,
+      "questionId": "800704e5d1a0fa93342f737f",
+      "language": "Java",
+      "title": "Peak of a Mountain Array",
+      "file": "assignment-5/q030_800704e5d1a0fa93342f737f.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 31,
+      "questionId": "84cd13d9a3ee17f00404716c",
+      "language": "Java",
+      "title": "Quick Sort Partition Trace",
+      "file": "assignment-5/q031_84cd13d9a3ee17f00404716c.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 32,
+      "questionId": "42132316b1e71a625e0f20d4",
+      "language": "Java",
+      "title": "Range Update with Difference Array",
+      "file": "assignment-5/q032_42132316b1e71a625e0f20d4.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 33,
+      "questionId": "4c71fa13ee4360bad4ac101a",
+      "language": "Java",
+      "title": "Search Queries in a Rotated Array",
+      "file": "assignment-5/q033_4c71fa13ee4360bad4ac101a.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 34,
+      "questionId": "3c4685d07378df3e432b62bc",
+      "language": "Java",
+      "title": "Shortest Palindrome by Adding at Front",
+      "file": "assignment-5/q034_3c4685d07378df3e432b62bc.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 35,
+      "questionId": "f1bcab1f8a5d32f127babfde",
+      "language": "Java",
+      "title": "Smallest Repeating Unit",
+      "file": "assignment-5/q035_f1bcab1f8a5d32f127babfde.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 36,
+      "questionId": "c2190c3baa4ca3a11a839e2e",
+      "language": "Java",
+      "title": "Sort Zeros Ones and Twos in One Pass",
+      "file": "assignment-5/q036_c2190c3baa4ca3a11a839e2e.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 37,
+      "questionId": "792e07c26f8ee81ec53d0242",
+      "language": "Java",
+      "title": "Stable Sort of Student Records",
+      "file": "assignment-5/q037_792e07c26f8ee81ec53d0242.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 38,
+      "questionId": "da218b41ac9a2fa45039b695",
+      "language": "Java",
+      "title": "Triplet with Given Sum",
+      "file": "assignment-5/q038_da218b41ac9a2fa45039b695.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 39,
+      "questionId": "c3005ccc90270bd0429aed8e",
+      "language": "Java",
+      "title": "Union of Two Sorted Arrays",
+      "file": "assignment-5/q039_c3005ccc90270bd0429aed8e.java"
+    },
+    {
+      "assignmentNumber": 5,
+      "questionNumber": 40,
+      "questionId": "4e91c91a71b6f8f85473be01",
+      "language": "Java",
+      "title": "Daily Parcel Range Report 1",
+      "file": "assignment-5/q040_4e91c91a71b6f8f85473be01.java"
+    }
+  ]
+}

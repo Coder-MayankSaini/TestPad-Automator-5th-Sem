@@ -1,55 +1,86 @@
-# Testpad System-Design Automator 5th Sem
+# Chitkara Testpad Automator (5th Sem)
 
-Playwright script to complete the `Study Material Practice MCQ` section in `24CSE0318-System Design-2024-CSE-5 SEM` on Chitkara Testpad.
+Playwright scripts for completing two 5th-semester courses on Chitkara Testpad in a visible Chromium window:
 
-It uses the saved answer bank in `system-design-answers.json` (328 unique verified questions) so known questions are answered on the first click. If it hits a question that is not in the answer bank yet, it submits an initial choice, checks Testpad's feedback, clicks **Clear selection**, selects the correct answer shown by the page, re-submits, and appends the newly verified answer to `system-design-answers.json` and `system-design-answers.md`.
+1. **System Design MCQs (`24CSE0318-System Design-2024-CSE-5 SEM`)** via `automator.js`
+   - Uses `system-design-answers.json` (328 unique verified questions) so known MCQs are answered on the first click.
+   - For any unseen question, submits an initial option, reads Testpad's feedback, clicks **Clear selection**, selects the correct option, re-submits, and saves it to `system-design-answers.json` and `system-design-answers.md`.
+
+2. **Algorithm Design Assignments (`24CSE0317- Algorithm Design & Implementation-2024-CSE-5 SEM`)** via `algo-automator.js`
+   - Opens **Learning Content -> Assignments** and iterates Assignments 1 to 5 (or a selected `--assignment`).
+   - Skips already-completed questions (unless `--reattempt-all` is passed), selects Java first (with C++ fallback), fills the saved solution from `algo-solutions/assignment-{1..5}/` matched by `questionId`, clicks `#executeProgram` once connected, checks `#nav-attempts` and sidebar completion, and moves to the next question.
 
 ## Setup on a new Windows PC
 
-Clone the repo and either double-click `run-automator.bat` or run the PowerShell script:
+Clone the repo and double-click `run-automator.bat` or run the PowerShell launcher:
 
 ```powershell
 .\setup-and-run.ps1
 ```
 
-`setup-and-run.ps1` checks for Node.js (and installs Node.js LTS via `winget` if missing), runs `npm install`, downloads Playwright Chromium if needed, creates `.env` from `.env.example`, and starts `automator.js`.
+`setup-and-run.ps1` checks for Node.js (and installs Node.js LTS via `winget` if missing), runs `npm install`, ensures Playwright Chromium is installed, creates `.env` from `.env.example`, and lets you pick:
 
-## Adding or updating your Testpad login
+```text
+[1] System Design MCQs (24CSE0318)
+[2] Algorithm Design Assignments (24CSE0317)
+```
 
-Open `.env` in the project folder and put your enrollment ID and password:
+To skip the interactive menu from CLI:
+
+```powershell
+.\setup-and-run.ps1 -Mode system
+.\setup-and-run.ps1 -Mode algo --assignment 3 --limit 10
+.\run-automator.bat --mode algo --dry-run
+```
+
+Pass `-InstallAgentTools` to `setup-and-run.ps1` if you also want to install `@playwright/mcp@latest`, `@playwright/cli@latest`, and the global `playwright` skill.
+
+## Credentials (`.env`)
+
+Open `.env` (gitignored) and add your Testpad credentials:
 
 ```env
 TESTPAD_ID=your_enrollment_id
 TESTPAD_PASSWORD=your_password
 ```
 
-If you change your password later, just update `.env` (`.env` is gitignored). If you leave `.env` empty, the script asks for your ID and password in the terminal before opening Chromium. You can also log in yourself inside the browser window by running:
+If `.env` leaves `TESTPAD_ID` or `TESTPAD_PASSWORD` blank, the automators prompt you in the terminal before launching Chromium (the password prompt is masked). You can also log in manually inside the visible browser using `--manual-login`.
 
-```powershell
-node automator.js --manual-login
-```
-
-## Running manually with Node
+## Running with Node directly
 
 ```powershell
 npm install
 npx playwright install chromium
 node automator.js
+node algo-automator.js
 ```
 
-Useful flags:
+### System Design flags (`automator.js`)
 
-- `node automator.js --limit 20` — stop after 20 questions
-- `node automator.js --reattempt-all` — re-run even questions already marked complete
-- `node automator.js --manual-login` — wait for manual login in the browser
-- `node automator.js --dry-run` — check `.env`, answer bank, and Chromium launch without logging in
+- `--limit <N>` — stop after `N` questions
+- `--reattempt-all` — re-run even questions already marked complete
+- `--manual-login` — wait for manual login in the browser
+- `--dry-run` — verify `.env`, answer bank, and Chromium launch without logging in
+- `--help` — show CLI usage
+
+### Algorithm Design flags (`algo-automator.js`)
+
+- `--assignment <1-5>` — run only assignment `N` (or comma-separated list, e.g. `--assignment 1,3`; defaults to `1..5`)
+- `--limit <N>` — stop after `N` questions
+- `--reattempt-all` — re-submit even questions already marked complete
+- `--manual-login` — wait for manual login in the browser
+- `--dry-run` — verify `.env`, `algo-solutions/`, and Chromium launch without logging in
+- `--help` — show CLI usage
 
 ## Files
 
-- `automator.js` — main Playwright runner (launches visible Chromium, logs in, opens the course/section, answers and saves new MCQs)
-- `answer-bank.js` — reads/writes `system-design-answers.json` and `system-design-answers.md`
-- `system-design-answers.json` / `system-design-answers.md` — saved verified MCQ answers
-- `testpad-helper.js` — DOM helpers for options, submit, clear selection, next/prev, and auth/CAPTCHA checks
-- `setup-and-run.ps1` / `run-automator.bat` — Windows setup and launcher
-- `install-agent-tools.ps1` — optional script to install `@playwright/mcp@latest`, `@playwright/cli@latest`, and the `playwright` skill globally
+- `automator.js` — System Design MCQ Playwright runner
+- `answer-bank.js` / `system-design-answers.json` / `system-design-answers.md` — verified MCQ answer bank
+- `testpad-helper.js` — shared auth/CAPTCHA guard and MCQ DOM helpers
+- `algo-automator.js` — Algorithm Design coding assignments Playwright runner
+- `algo-helper.js` — Algorithm Design DOM navigation, language selection, CodeMirror input, and run/attempt inspection
+- `algo-progress.js` — solution store loader and local progress tracker (`algo-progress.json`, gitignored)
+- `algo-solutions/` — saved verified coding solutions (`assignment-1/` through `assignment-5/` and `index.json`)
+- `setup-and-run.ps1` / `run-automator.bat` — Windows prerequisite setup and dual-subject launcher
+- `install-agent-tools.ps1` — optional Playwright MCP/CLI tool installer
 - `.env.example` — template for `.env`

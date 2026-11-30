@@ -6,6 +6,8 @@
   "scripts": {
     "start": "node automator.js",
     "dry-run": "node automator.js --dry-run",
+    "algo": "node algo-automator.js",
+    "algo:dry-run": "node algo-automator.js --dry-run",
     "verify-demo": "node verify-demo.js",
     "verify-mcp": "node verify-mcp.js",
     "test": "node automator.js --dry-run"

@@ -1,0 +1,16 @@
+class Solution {
+    public int kthSmallest(TreeNode root, int k) {
+        java.util.Deque<TreeNode> stack = new java.util.ArrayDeque<>();
+        TreeNode curr = root;
+        while (curr != null || !stack.isEmpty()) {
+            while (curr != null) {
+                stack.push(curr);
+                curr = curr.left;
+            }
+            curr = stack.pop();
+            if (--k == 0) return curr.val;
+            curr = curr.right;
+        }
+        return -1;
+    }
+}

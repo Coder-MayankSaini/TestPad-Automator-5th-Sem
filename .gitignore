@@ -4,3 +4,5 @@ artifacts/
 .browser-profile/
 .playwright-cli/
 testpad-progress.json
+algo-progress.json
+*.log
