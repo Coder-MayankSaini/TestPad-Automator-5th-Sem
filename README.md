@@ -1,4 +1,4 @@
-# Chitkara Testpad Automator (5th Sem)
+# TestPad Automator 5th Sem
 
 Playwright scripts for completing two 5th-semester courses on Chitkara Testpad in a visible Chromium window:
 
