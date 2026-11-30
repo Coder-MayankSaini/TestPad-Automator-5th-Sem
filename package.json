@@ -5,8 +5,10 @@
   "main": "index.js",
   "scripts": {
     "start": "node automator.js",
+    "fast": "node automator.js --fast",
     "dry-run": "node automator.js --dry-run",
     "algo": "node algo-automator.js",
+    "algo:fast": "node algo-automator.js --fast",
     "algo:dry-run": "node algo-automator.js --dry-run",
     "verify-demo": "node verify-demo.js",
     "verify-mcp": "node verify-mcp.js",

@@ -53,6 +53,7 @@ function parseArgs(argv) {
     limit: Infinity,
     reattemptAll: false,
     manualLogin: false,
+    fast: false,
     dryRun: false,
     help: false,
   };
@@ -60,10 +61,14 @@ function parseArgs(argv) {
     const a = argv[i];
     if (a === '--limit' && argv[i + 1]) {
       opts.limit = Math.max(1, Number(argv[++i]) || Infinity);
+    } else if (a.startsWith('--limit=')) {
+      opts.limit = Math.max(1, Number(a.slice('--limit='.length)) || Infinity);
     } else if (a === '--reattempt-all') {
       opts.reattemptAll = true;
     } else if (a === '--manual-login') {
       opts.manualLogin = true;
+    } else if (a === '--fast') {
+      opts.fast = true;
     } else if (a === '--dry-run') {
       opts.dryRun = true;
     } else if (a === '--help' || a === '-h') {
@@ -327,32 +332,220 @@ async function loginAndOpenCourse(page, creds, courseName, sectionName, opts) {
   return { alreadyCompletedCourse: false };
 }
 
-async function getSidebarCounts(page) {
+async function getSidebarQuestionRows(page) {
   await page
     .waitForFunction(() => document.querySelectorAll('.course-question a[href*="/attempt/"]').length > 0, null, {
       timeout: 10000,
     })
     .catch(() => {});
-  return await page.evaluate(() => {
-    const rows = Array.from(document.querySelectorAll('.course-question'));
-    let completed = 0;
-    let firstUncompletedHref = null;
-    for (const row of rows) {
-      const done = !!row.querySelector('[id^="questionCompleted"] img');
-      if (done) {
-        completed += 1;
-      } else if (!firstUncompletedHref) {
-        const link = row.querySelector('a[href*="/attempt/"]');
-        if (link) firstUncompletedHref = link.getAttribute('href');
+  return await page.evaluate(() =>
+    Array.from(document.querySelectorAll('.course-question')).map((row) => ({
+      done: !!row.querySelector('[id^="questionCompleted"] img'),
+      href: row.querySelector('a[href*="/attempt/"]')?.getAttribute('href') || null,
+    }))
+  );
+}
+
+async function getSidebarCounts(page) {
+  const rows = await getSidebarQuestionRows(page);
+  let completed = 0;
+  let firstUncompletedHref = null;
+  for (const row of rows) {
+    if (row.done) completed += 1;
+    else if (!firstUncompletedHref && row.href) firstUncompletedHref = row.href;
+  }
+  return {
+    total: rows.length,
+    completed,
+    remaining: rows.length - completed,
+    firstUncompletedHref,
+  };
+}
+
+function splitIntoChunks(items, maxChunks) {
+  const n = Math.min(maxChunks, items.length);
+  if (n <= 1) return items.length > 0 ? [items] : [];
+  const chunks = [];
+  const base = Math.floor(items.length / n);
+  const rem = items.length % n;
+  let offset = 0;
+  for (let i = 0; i < n; i++) {
+    const size = base + (i < rem ? 1 : 0);
+    chunks.push(items.slice(offset, offset + size));
+    offset += size;
+  }
+  return chunks;
+}
+
+async function processCurrentMcqStep(page, { courseName, sectionName, skipCompleted, progress, seenUrls }) {
+  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      const guard = await checkSecurityOrAuth(page);
+      if (!guard.ok) {
+        recordError(progress, { message: guard.reason, url: guard.url });
+        return { stop: true, reason: guard.reason };
       }
+
+      const state = await inspectCurrentQuestion(page);
+      if (seenUrls.has(state.url)) {
+        return { stop: true, reason: 'LOOP_DETECTED', url: state.url };
+      }
+      if (state.courseTitle && !state.courseTitle.includes(courseName.slice(0, 18))) {
+        return { stop: true, reason: 'WRONG_COURSE', courseTitle: state.courseTitle };
+      }
+      if (state.sectionTitle && !state.sectionTitle.includes(sectionName)) {
+        return { stop: true, reason: 'END_OF_TARGET_SECTION', sectionTitle: state.sectionTitle };
+      }
+
+      const topic = state.sidebarLabel.replace(/^\d+\s+(MCQ|Tutorial)\s+/i, '').trim() || 'System Design';
+
+      if (skipCompleted) {
+        const doneHere = await page.evaluate(() => {
+          const cur = document.querySelector('.course-question.currentSelectedOpenQues');
+          return !!cur?.querySelector('[id^="questionCompleted"] img');
+        });
+        if (doneHere) {
+          return { stop: false, skipped: true, url: state.url, hasNext: !!state.controls.nextHref };
+        }
+      }
+
+      if (state.isTutorial || state.options.length === 0) {
+        recordProcessedQuestion(progress, {
+          questionNumber: state.questionNumber,
+          questionText: state.sidebarLabel || 'Study Material',
+          options: [],
+          topic,
+          selectedOption: 'Study Material',
+          isCorrect: true,
+        });
+        return {
+          stop: false,
+          url: state.url,
+          questionNumber: state.questionNumber,
+          topic,
+          type: 'tutorial',
+          progressText: state.progressText,
+          hasNext: !!state.controls.nextHref,
+        };
+      }
+
+      const knownIndices = lookupKnownAnswerIndices(state.questionText, state.options);
+      const initialIndices = knownIndices || [0];
+
+      if (state.options.some((o) => o.checked)) {
+        await clearSelection(page).catch(() => {});
+      }
+      await selectOptions(page, initialIndices);
+      await sleep(100);
+
+      const firstAttempt = await submitAndInspect(page);
+      if (firstAttempt.analysis.selectedWasCorrect) {
+        const finalIndices = firstAttempt.analysis.correctIndices.length > 0
+          ? firstAttempt.analysis.correctIndices
+          : initialIndices;
+        recordVerifiedAnswer({
+          questionNumber: state.questionNumber,
+          topic,
+          questionText: state.questionText,
+          options: state.options,
+          correctIndices: finalIndices,
+        });
+        recordProcessedQuestion(progress, {
+          questionNumber: state.questionNumber,
+          questionText: state.questionText,
+          options: state.options.map((o) => o.text),
+          topic,
+          selectedOption: initialIndices.map((idx) => state.options[idx]?.text).filter(Boolean).join(' | '),
+          isCorrect: true,
+        });
+        return {
+          stop: false,
+          url: state.url,
+          questionNumber: state.questionNumber,
+          topic,
+          usedBank: !!knownIndices,
+          firstTryCorrect: true,
+          progressText: firstAttempt.after.progressText,
+          hasNext: !!firstAttempt.after.controls.nextHref,
+        };
+      }
+
+      if (firstAttempt.analysis.correctIndices.length === 0) {
+        return { stop: true, reason: 'NO_CORRECT_FEEDBACK_SHOWN', questionNumber: state.questionNumber };
+      }
+
+      recordProcessedQuestion(progress, {
+        questionNumber: state.questionNumber,
+        questionText: state.questionText,
+        options: state.options.map((o) => o.text),
+        topic,
+        selectedOption: initialIndices.map((idx) => state.options[idx]?.text).filter(Boolean).join(' | '),
+        isCorrect: false,
+      });
+
+      await clearSelection(page);
+      await sleep(200);
+      await selectOptions(page, firstAttempt.analysis.correctIndices);
+      await sleep(150);
+
+      const retryAttempt = await submitAndInspect(page);
+      if (!retryAttempt.analysis.selectedWasCorrect) {
+        return { stop: true, reason: 'RETRY_NOT_VERIFIED', questionNumber: state.questionNumber };
+      }
+
+      recordVerifiedAnswer({
+        questionNumber: state.questionNumber,
+        topic,
+        questionText: state.questionText,
+        options: state.options,
+        correctIndices: firstAttempt.analysis.correctIndices,
+      });
+      progress.lastSuccessfullyProcessedQuestion = {
+        questionNumber: state.questionNumber,
+        questionPreview: String(state.questionText || '').slice(0, 140),
+        selectedOption: firstAttempt.analysis.correctIndices.map((idx) => state.options[idx]?.text).filter(Boolean).join(' | '),
+        isCorrectAfterRetry: true,
+        timestamp: new Date().toISOString(),
+      };
+      saveProgress(progress);
+
+      return {
+        stop: false,
+        url: state.url,
+        questionNumber: state.questionNumber,
+        topic,
+        usedBank: false,
+        firstTryCorrect: false,
+        retriedWithIndices: firstAttempt.analysis.correctIndices,
+        progressText: retryAttempt.after.progressText,
+        hasNext: !!retryAttempt.after.controls.nextHref,
+      };
+    } catch (err) {
+      const msg = String(err?.message || err);
+      if (msg.startsWith('MODAL_STOP:') || attempt === MAX_RETRIES) {
+        recordError(progress, { message: msg, url: page.url() });
+        return { stop: true, reason: msg };
+      }
+      await sleep(1500 * (attempt + 1));
     }
-    return {
-      total: rows.length,
-      completed,
-      remaining: rows.length - completed,
-      firstUncompletedHref,
-    };
-  });
+  }
+}
+
+function recordStepIntoSummary(summary, stepResult, prefix = '') {
+  summary.processedInRun += 1;
+  if (stepResult.type === 'tutorial') summary.tutorials += 1;
+  else if (stepResult.usedBank) summary.answerBankHits += 1;
+  else if (stepResult.firstTryCorrect) summary.firstTryCorrectOther += 1;
+  else summary.newlyLearnedAndRetried += 1;
+
+  const modeTag = stepResult.type === 'tutorial'
+    ? 'Tutorial OK'
+    : stepResult.usedBank
+      ? 'Bank Hit OK'
+      : stepResult.firstTryCorrect
+        ? '1st-try OK'
+        : `Learned+Retried(${(stepResult.retriedWithIndices || []).join(',')}) OK`;
+  console.log(`${prefix}[Q${stepResult.questionNumber}] ${stepResult.topic} | ${modeTag} | ${stepResult.progressText || ''}`);
 }
 
 async function run() {
@@ -364,6 +557,7 @@ async function run() {
       'Testpad System Design Practice Automator',
       '',
       'Usage: node automator.js [options]',
+      '  --fast            Fast mode: spin up up to 4 parallel Chrome windows',
       '  --limit <N>       Process at most N questions in this run',
       '  --reattempt-all   Re-submit even questions already marked complete',
       '  --manual-login    Wait for manual login in the visible browser',
@@ -384,7 +578,7 @@ async function run() {
   if (opts.dryRun) {
     const browser = await chromium.launch({ ...browserOptions, headless: false });
     await browser.close();
-    console.log('DRY_RUN_OK:', JSON.stringify({ courseName, sectionName, knownCount, skipCompleted, rateLimitMs }));
+    console.log('DRY_RUN_OK:', JSON.stringify({ courseName, sectionName, knownCount, skipCompleted, rateLimitMs, fast: opts.fast }));
     return;
   }
 
@@ -393,6 +587,8 @@ async function run() {
   const seenUrls = new Set();
 
   const summary = {
+    mode: opts.fast ? 'fast' : 'normal',
+    windows: 1,
     processedInRun: 0,
     answerBankHits: 0,
     firstTryCorrectOther: 0,
@@ -401,11 +597,12 @@ async function run() {
     stoppedReason: null,
   };
 
-  const browser = await chromium.launch({
-    ...browserOptions,
-    headless: false,
-    slowMo: 50,
-  });
+  const primaryLaunchOpts = opts.fast
+    ? { headless: false, slowMo: 40, args: ['--window-size=1080,740', '--window-position=40,30'] }
+    : { ...browserOptions, headless: false, slowMo: 50 };
+
+  const browser = await chromium.launch(primaryLaunchOpts);
+  const extraBrowsers = [];
 
   try {
     const context = await browser.newContext({ viewport: null });
@@ -418,9 +615,79 @@ async function run() {
       return;
     }
 
-    const initialCounts = await getSidebarCounts(page);
-    console.log(`Section "${sectionName}": ${initialCounts.completed}/${initialCounts.total} already completed (${initialCounts.remaining} remaining).`);
+    const sidebarRows = await getSidebarQuestionRows(page);
+    const completedCount = sidebarRows.filter((r) => r.done).length;
+    console.log(`Section "${sectionName}": ${completedCount}/${sidebarRows.length} already completed (${sidebarRows.length - completedCount} remaining).`);
 
+    if (opts.fast) {
+      const targetRows = (skipCompleted ? sidebarRows.filter((r) => !r.done) : sidebarRows)
+        .filter((r) => !!r.href)
+        .slice(0, Number.isFinite(opts.limit) ? opts.limit : undefined);
+
+      if (targetRows.length === 0) {
+        summary.stoppedReason = 'ALL_ITEMS_COMPLETED';
+        console.log('All items in the target section are already completed.');
+        return;
+      }
+
+      const chunks = splitIntoChunks(targetRows, 4);
+      summary.windows = chunks.length;
+      console.log(`Fast mode enabled: spinning up ${chunks.length} parallel Chrome windows for ${targetRows.length} items...`);
+      const storageState = await context.storageState();
+
+      const workerJobs = chunks.map(async (chunk, idx) => {
+        const prefix = `[W${idx + 1}] `;
+        let wPage = page;
+        if (idx > 0) {
+          const x = 40 + idx * 160;
+          const y = 30 + idx * 50;
+          const b = await chromium.launch({
+            headless: false,
+            slowMo: 40,
+            args: [`--window-size=1080,740`, `--window-position=${x},${y}`],
+          });
+          extraBrowsers.push(b);
+          const ctx = await b.newContext({ viewport: null, storageState });
+          wPage = await ctx.newPage();
+        }
+
+        for (const row of chunk) {
+          const curPath = (() => {
+            try { return new URL(wPage.url()).pathname; } catch { return ''; }
+          })();
+          if (curPath !== row.href) {
+            await wPage.goto(`https://course.testpad.chitkara.edu.in${row.href}`, {
+              waitUntil: 'domcontentloaded',
+              timeout: 30000,
+            });
+            await sleep(250);
+          }
+
+          const stepResult = await processCurrentMcqStep(wPage, { courseName, sectionName, skipCompleted, progress, seenUrls });
+          if (stepResult.stop) {
+            summary.stoppedReason = stepResult.reason;
+            break;
+          }
+          if (stepResult.url) seenUrls.add(stepResult.url);
+          if (!stepResult.skipped) {
+            recordStepIntoSummary(summary, stepResult, prefix);
+          }
+          await sleep(rateLimitMs);
+        }
+      });
+
+      await Promise.all(workerJobs);
+      if (!summary.stoppedReason) {
+        summary.stoppedReason = targetRows.length >= opts.limit ? 'LIMIT_REACHED' : 'ALL_ITEMS_COMPLETED';
+      }
+      console.log('AUTOMATOR_SUMMARY:', JSON.stringify({
+        ...summary,
+        answerBankTotal: Object.keys(loadAnswerBank().entries || {}).length,
+      }, null, 2));
+      return;
+    }
+
+    const initialCounts = await getSidebarCounts(page);
     if (skipCompleted) {
       if (!initialCounts.firstUncompletedHref) {
         summary.stoppedReason = 'ALL_ITEMS_COMPLETED';
@@ -438,169 +705,7 @@ async function run() {
     }
 
     for (let i = 0; i < opts.limit; i++) {
-      let stepResult;
-      for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
-        try {
-          const guard = await checkSecurityOrAuth(page);
-          if (!guard.ok) {
-            recordError(progress, { message: guard.reason, url: guard.url });
-            stepResult = { stop: true, reason: guard.reason };
-            break;
-          }
-
-          const state = await inspectCurrentQuestion(page);
-          if (seenUrls.has(state.url)) {
-            stepResult = { stop: true, reason: 'LOOP_DETECTED', url: state.url };
-            break;
-          }
-          if (state.courseTitle && !state.courseTitle.includes(courseName.slice(0, 18))) {
-            stepResult = { stop: true, reason: 'WRONG_COURSE', courseTitle: state.courseTitle };
-            break;
-          }
-          if (state.sectionTitle && !state.sectionTitle.includes(sectionName)) {
-            stepResult = { stop: true, reason: 'END_OF_TARGET_SECTION', sectionTitle: state.sectionTitle };
-            break;
-          }
-
-          const topic = state.sidebarLabel.replace(/^\d+\s+(MCQ|Tutorial)\s+/i, '').trim() || 'System Design';
-
-          if (skipCompleted) {
-            const doneHere = await page.evaluate(() => {
-              const cur = document.querySelector('.course-question.currentSelectedOpenQues');
-              return !!cur?.querySelector('[id^="questionCompleted"] img');
-            });
-            if (doneHere) {
-              stepResult = { stop: false, skipped: true, url: state.url, hasNext: !!state.controls.nextHref };
-              break;
-            }
-          }
-
-          if (state.isTutorial || state.options.length === 0) {
-            recordProcessedQuestion(progress, {
-              questionNumber: state.questionNumber,
-              questionText: state.sidebarLabel || 'Study Material',
-              options: [],
-              topic,
-              selectedOption: 'Study Material',
-              isCorrect: true,
-            });
-            stepResult = {
-              stop: false,
-              url: state.url,
-              questionNumber: state.questionNumber,
-              topic,
-              type: 'tutorial',
-              progressText: state.progressText,
-              hasNext: !!state.controls.nextHref,
-            };
-            break;
-          }
-
-          const knownIndices = lookupKnownAnswerIndices(state.questionText, state.options);
-          const initialIndices = knownIndices || [0];
-
-          if (state.options.some((o) => o.checked)) {
-            await clearSelection(page).catch(() => {});
-          }
-          await selectOptions(page, initialIndices);
-          await sleep(100);
-
-          const firstAttempt = await submitAndInspect(page);
-          if (firstAttempt.analysis.selectedWasCorrect) {
-            const finalIndices = firstAttempt.analysis.correctIndices.length > 0
-              ? firstAttempt.analysis.correctIndices
-              : initialIndices;
-            recordVerifiedAnswer({
-              questionNumber: state.questionNumber,
-              topic,
-              questionText: state.questionText,
-              options: state.options,
-              correctIndices: finalIndices,
-            });
-            recordProcessedQuestion(progress, {
-              questionNumber: state.questionNumber,
-              questionText: state.questionText,
-              options: state.options.map((o) => o.text),
-              topic,
-              selectedOption: initialIndices.map((idx) => state.options[idx]?.text).filter(Boolean).join(' | '),
-              isCorrect: true,
-            });
-            stepResult = {
-              stop: false,
-              url: state.url,
-              questionNumber: state.questionNumber,
-              topic,
-              usedBank: !!knownIndices,
-              firstTryCorrect: true,
-              progressText: firstAttempt.after.progressText,
-              hasNext: !!firstAttempt.after.controls.nextHref,
-            };
-            break;
-          }
-
-          if (firstAttempt.analysis.correctIndices.length === 0) {
-            stepResult = { stop: true, reason: 'NO_CORRECT_FEEDBACK_SHOWN', questionNumber: state.questionNumber };
-            break;
-          }
-
-          recordProcessedQuestion(progress, {
-            questionNumber: state.questionNumber,
-            questionText: state.questionText,
-            options: state.options.map((o) => o.text),
-            topic,
-            selectedOption: initialIndices.map((idx) => state.options[idx]?.text).filter(Boolean).join(' | '),
-            isCorrect: false,
-          });
-
-          await clearSelection(page);
-          await sleep(200);
-          await selectOptions(page, firstAttempt.analysis.correctIndices);
-          await sleep(150);
-
-          const retryAttempt = await submitAndInspect(page);
-          if (!retryAttempt.analysis.selectedWasCorrect) {
-            stepResult = { stop: true, reason: 'RETRY_NOT_VERIFIED', questionNumber: state.questionNumber };
-            break;
-          }
-
-          recordVerifiedAnswer({
-            questionNumber: state.questionNumber,
-            topic,
-            questionText: state.questionText,
-            options: state.options,
-            correctIndices: firstAttempt.analysis.correctIndices,
-          });
-          progress.lastSuccessfullyProcessedQuestion = {
-            questionNumber: state.questionNumber,
-            questionPreview: String(state.questionText || '').slice(0, 140),
-            selectedOption: firstAttempt.analysis.correctIndices.map((idx) => state.options[idx]?.text).filter(Boolean).join(' | '),
-            isCorrectAfterRetry: true,
-            timestamp: new Date().toISOString(),
-          };
-          saveProgress(progress);
-
-          stepResult = {
-            stop: false,
-            url: state.url,
-            questionNumber: state.questionNumber,
-            topic,
-            usedBank: false,
-            firstTryCorrect: false,
-            retriedWithIndices: firstAttempt.analysis.correctIndices,
-            progressText: retryAttempt.after.progressText,
-            hasNext: !!retryAttempt.after.controls.nextHref,
-          };
-          break;
-        } catch (err) {
-          const msg = String(err?.message || err);
-          if (msg.startsWith('MODAL_STOP:') || attempt === MAX_RETRIES) {
-            recordError(progress, { message: msg, url: page.url() });
-            stepResult = { stop: true, reason: msg };
-            break;
-          }
-          await sleep(1500 * (attempt + 1));
-        }
-      }
+      const stepResult = await processCurrentMcqStep(page, { courseName, sectionName, skipCompleted, progress, seenUrls });
 
       if (stepResult.stop) {
         summary.stoppedReason = stepResult.reason;
@@ -623,20 +728,7 @@ async function run() {
         continue;
       }
 
-      summary.processedInRun += 1;
-      if (stepResult.type === 'tutorial') summary.tutorials += 1;
-      else if (stepResult.usedBank) summary.answerBankHits += 1;
-      else if (stepResult.firstTryCorrect) summary.firstTryCorrectOther += 1;
-      else summary.newlyLearnedAndRetried += 1;
-
-      const modeTag = stepResult.type === 'tutorial'
-        ? 'Tutorial OK'
-        : stepResult.usedBank
-          ? 'Bank Hit OK'
-          : stepResult.firstTryCorrect
-            ? '1st-try OK'
-            : `Learned+Retried(${(stepResult.retriedWithIndices || []).join(',')}) OK`;
-      console.log(`[Q${stepResult.questionNumber}] ${stepResult.topic} | ${modeTag} | ${stepResult.progressText || ''}`);
+      recordStepIntoSummary(summary, stepResult);
 
       if (!stepResult.hasNext) {
         summary.stoppedReason = 'END_OF_SECTION';
@@ -654,7 +746,7 @@ async function run() {
       answerBankTotal: Object.keys(loadAnswerBank().entries || {}).length,
     }, null, 2));
   } finally {
-    await browser.close();
+    await Promise.all([browser, ...extraBrowsers].map((b) => b.close().catch(() => {})));
   }
 }
 

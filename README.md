@@ -18,19 +18,32 @@ Clone the repo and double-click `run-automator.bat` or run the PowerShell launch
 .\setup-and-run.ps1
 ```
 
-`setup-and-run.ps1` checks for Node.js (and installs Node.js LTS via `winget` if missing), runs `npm install`, ensures Playwright Chromium is installed, creates `.env` from `.env.example`, and lets you pick:
+`setup-and-run.ps1` checks for Node.js (and installs Node.js LTS via `winget` if missing), runs `npm install`, ensures Playwright Chromium is installed, creates `.env` from `.env.example`, and asks you to pick:
 
-```text
-[1] System Design MCQs (24CSE0318)
-[2] Algorithm Design Assignments (24CSE0317)
-```
+1. **Subject:**
+   ```text
+   [1] System Design MCQs (24CSE0318)
+   [2] Algorithm Design Assignments (24CSE0317)
+   ```
+2. **Speed mode:**
+   ```text
+   [1] Normal mode (1 Chrome window, sequential)
+   [2] Fast mode (4 parallel Chrome windows)
+   ```
+   - In **Algorithm Design Fast mode**, it logs in once and launches 4 Chrome windows in parallel:
+     - Window 1: Assignment 1 (54 questions)
+     - Window 2: Assignment 3 (55 questions)
+     - Window 3: Assignment 5 (40 questions)
+     - Window 4: Assignments 2 & 4 (6 + 7 questions)
+   - In **System Design Fast mode**, it splits remaining MCQs across up to 4 Chrome windows.
 
-To skip the interactive menu from CLI:
+To skip the interactive prompts from CLI:
 
 ```powershell
-.\setup-and-run.ps1 -Mode system
-.\setup-and-run.ps1 -Mode algo --assignment 3 --limit 10
-.\run-automator.bat --mode algo --dry-run
+.\setup-and-run.ps1 -Mode system -Speed normal
+.\setup-and-run.ps1 -Mode algo -Speed fast
+.\setup-and-run.ps1 -Mode algo --fast --assignment 3 --limit 10
+.\run-automator.bat --mode algo --fast --dry-run
 ```
 
 Pass `-InstallAgentTools` to `setup-and-run.ps1` if you also want to install `@playwright/mcp@latest`, `@playwright/cli@latest`, and the global `playwright` skill.
@@ -57,6 +70,7 @@ node algo-automator.js
 
 ### System Design flags (`automator.js`)
 
+- `--fast` — run in fast mode across up to 4 parallel Chrome windows
 - `--limit <N>` — stop after `N` questions
 - `--reattempt-all` — re-run even questions already marked complete
 - `--manual-login` — wait for manual login in the browser
@@ -65,6 +79,7 @@ node algo-automator.js
 
 ### Algorithm Design flags (`algo-automator.js`)
 
+- `--fast` — run in fast mode across 4 parallel Chrome windows (`A1`, `A3`, `A5`, `A2+A4`)
 - `--assignment <1-5>` — run only assignment `N` (or comma-separated list, e.g. `--assignment 1,3`; defaults to `1..5`)
 - `--limit <N>` — stop after `N` questions
 - `--reattempt-all` — re-submit even questions already marked complete
