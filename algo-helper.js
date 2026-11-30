@@ -44,7 +44,7 @@ async function getFirstAttemptHrefFromAssignmentsTab(page, assignmentNum) {
   }
 
   let card = page
-    .locator('.segment-type-assignment', { hasText: new RegExp(`^\\s*Assignment\\s+${assignmentNum}\\b`, 'i') })
+    .locator('.segment-type-assignment', { hasText: new RegExp(`\\bAssignment\\s+${assignmentNum}\\b`, 'i') })
     .first();
   if ((await card.count()) === 0) {
     if (assignmentNum < 1 || assignmentNum > count) {
@@ -54,33 +54,71 @@ async function getFirstAttemptHrefFromAssignmentsTab(page, assignmentNum) {
   }
 
   await card.scrollIntoViewIfNeeded();
+  const cardMeta = await card.evaluate((el) => ({
+    id: el.id || '',
+    clicked: /\bclicked\b/.test(el.className || ''),
+  }));
 
-  // Only click the accordion header if its sibling list is not already expanded with links
-  const alreadyExpandedHref = await card.evaluate((el) => {
-    const sibling = el.nextElementSibling;
-    if (!sibling) return null;
-    const link = Array.from(sibling.querySelectorAll('a[href*="/attempt/"]')).find((a) => {
-      const href = a.getAttribute('href') || '';
-      return !href.includes('attemptedQuestion') && a.offsetParent !== null;
-    });
-    return link ? link.getAttribute('href') : null;
-  });
+  const findHrefForCard = async () =>
+    await page.evaluate((cardId) => {
+      const pickLink = (root) => {
+        if (!root) return null;
+        const link = Array.from(root.querySelectorAll('a[href*="/attempt/"]')).find((a) => {
+          const h = a.getAttribute('href') || '';
+          return !h.includes('attemptedQuestion');
+        });
+        return link ? link.getAttribute('href') : null;
+      };
 
-  if (alreadyExpandedHref) return alreadyExpandedHref;
+      // Testpad renders segment questions inside #question_<segmentCardId>
+      if (cardId) {
+        const segContainer = document.getElementById(`question_${cardId}`);
+        const segHref = pickLink(segContainer);
+        if (segHref) return segHref;
+      }
+
+      // Fallback: check visible links inside active containers or sibling
+      const cardEl = cardId ? document.getElementById(cardId) : null;
+      const sibHref = pickLink(cardEl?.nextElementSibling);
+      if (sibHref) return sibHref;
+
+      const visibleLink = Array.from(document.querySelectorAll('a[href*="/attempt/"]')).find((a) => {
+        const h = a.getAttribute('href') || '';
+        if (h.includes('attemptedQuestion')) return false;
+        let cur = a;
+        while (cur) {
+          if (getComputedStyle(cur).display === 'none') return false;
+          cur = cur.parentElement;
+        }
+        return true;
+      });
+      return visibleLink ? visibleLink.getAttribute('href') : null;
+    }, cardMeta.id);
+
+  if (cardMeta.clicked) {
+    const existingHref = await findHrefForCard();
+    if (existingHref) return existingHref;
+  }
 
   await card.click();
-  await sleep(1000);
 
-  const href = await card.evaluate((el) => {
-    const sibling = el.nextElementSibling;
-    const scope = sibling || el.parentElement || document;
-    const links = Array.from(scope.querySelectorAll('a[href*="/attempt/"]')).filter((a) => {
-      const h = a.getAttribute('href') || '';
-      return !h.includes('attemptedQuestion');
-    });
-    return links[0]?.getAttribute('href') || null;
-  });
+  await page
+    .waitForFunction(
+      (cardId) => {
+        const root = cardId ? document.getElementById(`question_${cardId}`) : document;
+        if (!root) return false;
+        return Array.from(root.querySelectorAll('a[href*="/attempt/"]')).some((a) => {
+          const h = a.getAttribute('href') || '';
+          return !h.includes('attemptedQuestion');
+        });
+      },
+      cardMeta.id,
+      { timeout: 15000 }
+    )
+    .catch(() => null);
 
+  await sleep(300);
+  const href = await findHrefForCard();
   if (!href) {
     throw new Error(`No question links found after expanding Assignment ${assignmentNum}.`);
   }
